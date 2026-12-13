@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -29,7 +30,7 @@ std::vector<std::string> g_shader_store_seeding;
 class Maxpayne3App final : public rex::app::TitleApp {
  public:
   Maxpayne3App() : TitleApp("maxpayne3", kPPCImageConfig) {
-    maxpayne3::PreferSynchronousShaderCompilation();
+    maxpayne3::ConfigureShaders(background_shaders::Enabled(maxpayne3::kBackgroundByDefault));
   }
 
  protected:

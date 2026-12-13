@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class Maxpayne3App : public rex::app::TitleApp {
  public:
   Maxpayne3App() : TitleApp("maxpayne3", kPPCImageConfig) {
-    maxpayne3::PreferSynchronousShaderCompilation();
+    // MAXPAYNE3_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("MAXPAYNE3_BACKGROUND_SHADERS");
+    maxpayne3::ConfigureShaders(background ? *background == '1' : maxpayne3::kBackgroundByDefault);
   }
 
  protected:
